@@ -21,6 +21,7 @@ build/
 # Device/auth evidence
 *.log
 *.png
+!package/src/res/icon.png
 *.xml.dump
 *.token
 

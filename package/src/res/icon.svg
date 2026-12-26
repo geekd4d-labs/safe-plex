@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- SAFE PLEX store icon: a parking "P" whose counter is a play button. Original artwork; no Plex marks. -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2F7BFF"/>
+      <stop offset="1" stop-color="#1246C4"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="104" fill="url(#g)"/>
+  <path fill="#fff" fill-rule="evenodd" d="M150 88H278A116 116 0 0 1 278 320H226V404A20 20 0 0 1 206 424H150A20 20 0 0 1 130 404V108A20 20 0 0 1 150 88Z"/>
+  <path fill="#1C5BE0" stroke="#1C5BE0" stroke-width="20" stroke-linejoin="round" d="M232 146V262L330 204Z"/>
+</svg>

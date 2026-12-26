@@ -8,3 +8,4 @@
 *.txt text eol=lf
 *.md text eol=lf
 *.apk binary
+*.png binary

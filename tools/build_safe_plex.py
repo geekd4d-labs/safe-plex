@@ -166,7 +166,7 @@ def verify_package(package, stage, guard_jar, apk):
         finally:
             shutil.rmtree(checked, ignore_errors=True)
     expect = {
-        "nemesis": {"id": NEMESIS_ID, "name": NEMESIS_NAME,
+        "nemesis": {"version": "1.2", "favicon": "res/icon.png", "id": NEMESIS_ID, "name": NEMESIS_NAME,
                     "type": "application,service",
                     "types": "application,service",
                     "depends": "!plex.geekd4dlabs.compat-test",
@@ -262,6 +262,7 @@ def main():
         (stage / "app").mkdir(parents=True)
         (stage / "guard").mkdir()
         (stage / "scripts").mkdir()
+        (stage / "res").mkdir()
         # copyfile: byte-exact. write_text would re-encode line endings
         # (CRLF on Windows), corrupting the NEMESIS descriptor on-device.
         shutil.copyfile(PROFILE / "src" / "NEMESIS.data", stage / "NEMESIS.data")
@@ -273,6 +274,7 @@ def main():
                         stage / "guard" / "preuninstall.sh")
         shutil.copyfile(PROFILE / "src" / "scripts" / "pre.sh",
                         stage / "scripts" / "pre.sh")
+        shutil.copyfile(PROFILE / "src" / "res" / "icon.png", stage / "res" / "icon.png")
         with zipfile.ZipFile(package_zip, "w", zipfile.ZIP_DEFLATED) as archive:
             for path in sorted(stage.rglob("*")):
                 if path.is_file():

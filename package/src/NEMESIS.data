@@ -1,5 +1,5 @@
 [nemesis]
-version=1.1
+version=1.2
 id=plex.geekd4dlabs.safe
 name=SAFE PLEX
 type=application,service
@@ -10,6 +10,7 @@ detailed-desc=Gen5W Plex with a fail-closed Park Guard. Playback requires factor
 depends=!plex.geekd4dlabs.compat-test
 os=CVEV.USA.0000.V015.012.260507
 models=cvev_us,neev_us,neev23_us
+favicon=res/icon.png
 preinstall=scripts/pre.sh
 preuninstall=guard/preuninstall.sh
 
