@@ -68,6 +68,20 @@ favicon=res/icon.png
   Ioniq 5, and parked-use warnings. Ryan explicitly requested that it omit
   `0.1.3 runtime` and `archive is not vehicle-installed` wording.
 
+## Changes since the published 1.2.1
+
+Not released yet; the next package needs a version bump.
+
+- Store icon and descriptor 1.2 (see above).
+- Guard script: the lock is gone. An empty lock file after a power loss kept the
+  guard from starting, NEMESIS disabled the service after 5 tries, and Plex ran
+  unguarded. Never let bookkeeping stop the guard from starting.
+- Uninstall now ends the guard process. NEMESIS kills the service's shell after
+  200 ms, so the shell cannot do it; `cleanup` does. A plain service stop leaves
+  the guard running on purpose.
+- Updating from 1.2.1 or earlier runs the old uninstall script, which leaves the
+  old guard running until a reboot. It only blocks Plex; restart after updating.
+
 ## Safety boundary
 
 Never weaken these rules:

@@ -32,6 +32,8 @@ While Plex is blocked, the guard issues `am force-stop com.plexapp.android` once
 
 Guard state is observable at `/data/local/safe-plex/state`.
 
+Stopping `safe-plex-guard` in NEMESIS does not end the guard process: it keeps blocking Plex until the service starts again, the package is uninstalled, or the head unit restarts. Damaged or unwritable state files never keep the guard from starting.
+
 ### The Plex compatibility patches
 
 The upstream APK is modified as little as possible — only what this firmware actually requires:

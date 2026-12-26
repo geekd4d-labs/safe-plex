@@ -91,10 +91,10 @@ def check_scripts():
     assert "dev.geekd4dlabs.safeplex.SafePlexGuard" not in guard
     assert "/system/bin/app_process" in guard
     assert "guard/safeplex-guard.jar" in guard
-    # Double-start protection: boot-id + pid lock, stale lock from a prior
-    # boot is reclaimed.
+    # No lock may stop the guard from starting: refusing leaves Plex unguarded.
+    # tests/test_guard_script.py runs the script.
     assert "boot_id" in guard
-    assert 'mkdir "$DIR/lock"' in guard
+    assert 'mkdir "$DIR/lock"' not in guard
     # Cleanup path force-stops Plex before the guard jar can be removed.
     assert "cleanup" in guard
     assert 'PKG=com.plexapp.android' in guard

@@ -13,6 +13,11 @@ claim that the `1.2.1` archive itself was physically validated.
 Items marked **[owner]** were confirmed by the vehicle owner in the car. Items
 without that tag were verified from host tooling or device logs.
 
+The guard script (`package/src/guard/safeplex-guard.sh`) has changed since the
+published `1.2.1`: no lock, and uninstall ends the guard process. That change is
+host-tested only (`tests/test_guard_script.py`), so the next package must repeat
+the restart, reboot and uninstall checks on the vehicle.
+
 ## Confirmed on the vehicle
 
 Compatibility, while parked:
@@ -56,8 +61,8 @@ Park Guard enforcement:
 - [x] Guard jar compiles to a single deterministic `classes.dex`
 - [x] NEMESIS descriptor contract: app + root service, correct paths, `restart` mode
 - [x] Descriptor satisfies the live parser: `types=` plural, `short-desc` ≤ 64 chars
-- [x] Guard script: API 19 + vehicle-framework preflight, boot-id/pid double-start
-      lock, `cleanup` force-stops Plex
+- [x] Guard script: API 19 + vehicle-framework preflight, a new guard replaces
+      the previous one, `cleanup` force-stops Plex and ends the guard process
 - [x] NEMESIS package and nested USB archive verify recursively; ZIP bytes deterministic
 - [x] Shell scripts ship with LF line endings only
 - [x] Packaged Plex APK bytes match the vehicle-tested artifact
