@@ -46,6 +46,12 @@ def check_nemesis_data():
     assert "archive is not vehicle-installed" not in detailed_desc
     assert "EV6" not in parser.get("nemesis", "short-desc"), \
         "package summary must not select an EV6-only profile"
+    # favicon needs descriptor 1.2; NEMESIS shows a generic icon over 256 KiB.
+    assert parser.get("nemesis", "version") == "1.2"
+    assert parser.get("nemesis", "favicon") == "res/icon.png"
+    icon = read(SRC / "res" / "icon.png")
+    assert icon.startswith(b"\x89PNG\r\n\x1a\n"), "store icon must be a PNG"
+    assert len(icon) <= 256 * 1024, "NEMESIS ignores a favicon over 256 KiB"
     assert parser.get("nemesis", "preinstall") == "scripts/pre.sh"
     assert parser.get("nemesis", "preuninstall") == "guard/preuninstall.sh"
     assert parser.get("nemesis", "package-version") == (PROFILE_SRC / "VERSION").read_text().strip()
@@ -85,10 +91,10 @@ def check_scripts():
     assert "dev.geekd4dlabs.safeplex.SafePlexGuard" not in guard
     assert "/system/bin/app_process" in guard
     assert "guard/safeplex-guard.jar" in guard
-    # Double-start protection: boot-id + pid lock, stale lock from a prior
-    # boot is reclaimed.
+    # No lock may stop the guard from starting: refusing leaves Plex unguarded.
+    # tests/test_guard_script.py runs the script.
     assert "boot_id" in guard
-    assert 'mkdir "$DIR/lock"' in guard
+    assert 'mkdir "$DIR/lock"' not in guard
     # Cleanup path force-stops Plex before the guard jar can be removed.
     assert "cleanup" in guard
     assert 'PKG=com.plexapp.android' in guard

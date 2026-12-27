@@ -38,21 +38,25 @@ ZIP is for installing/testing in a vehicle.
 
 ## Marketplace descriptor decisions
 
-`package/src/NEMESIS.data` intentionally contains:
+`package/src/NEMESIS.data` intentionally contains (`version=1.2` and `favicon` were
+added after the published 1.2.1 assets, which are still descriptor 1.1 with no icon):
 
 ```ini
-version=1.1
+version=1.2
 id=plex.geekd4dlabs.safe
 name=SAFE PLEX
 type=application,service
 types=application,service
-package-version=1.2.1
+package-version=1.2.3
 depends=!plex.geekd4dlabs.compat-test
 os=CVEV.USA.0000.V015.012.260507
 models=cvev_us,neev_us,neev23_us
+favicon=res/icon.png
 ```
 
-- Descriptor `version=1.1` is the NEMESIS metadata schema, not the SAFE PLEX
+- `favicon` needs descriptor 1.2 (NEMESIS 1.17+). `package/src/res/icon.svg` is the
+  source of the PNG; it is original artwork and must not use Plex logos.
+- Descriptor `version=1.2` is the NEMESIS metadata schema, not the SAFE PLEX
   package version.
 - Keep canonical `type=` and the identical legacy `types=` fallback.
 - Exact EV6 firmware `CVEV.USA.0000.V015.012.260507` is full/green.
@@ -63,6 +67,23 @@ models=cvev_us,neev_us,neev23_us
 - The concise `detailed-desc` must retain fail-closed Park Guard, experimental
   Ioniq 5, and parked-use warnings. Ryan explicitly requested that it omit
   `0.1.3 runtime` and `archive is not vehicle-installed` wording.
+
+## Changes since the published 1.2.1
+
+Source is at 1.2.3, not released yet.
+
+- Store icon and descriptor 1.2 (see above).
+- Guard script: the lock is gone. An empty lock file after a power loss kept the
+  guard from starting, NEMESIS disabled the service after 5 tries, and Plex ran
+  unguarded. Never let bookkeeping stop the guard from starting.
+- Uninstall now ends the guard process. NEMESIS kills the service's shell after
+  200 ms, so the shell cannot do it; `cleanup` does. A plain service stop leaves
+  the guard running on purpose.
+- 1.2.3: the guard script limits Plex to Wi-Fi (`wlan0`) with an iptables chain,
+  `safeplex_net`, matched on Plex's uid. On 2026-12-27 Plex was seen using the
+  car's cellular links. A firewall failure must never stop the guard.
+- Updating from 1.2.1 or earlier runs the old uninstall script, which leaves the
+  old guard running until a reboot. It only blocks Plex; restart after updating.
 
 ## Safety boundary
 
