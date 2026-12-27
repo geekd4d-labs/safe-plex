@@ -31,7 +31,7 @@ def check_nemesis_data():
     assert parser.get("nemesis", "name") == "SAFE PLEX"
     assert parser.get("nemesis", "types") == "application,service"
     assert parser.get("nemesis", "type") == "application,service"
-    assert parser.get("nemesis", "models") == "cvev_us,neev_us,neev23_us"
+    assert parser.get("nemesis", "models") == "cvev_us,neev_us,neev23_us,aepeev_us"
     assert parser.get("nemesis", "os") == "CVEV.USA.0000.V015.012.260507"
     assert parser.get("nemesis", "depends") == "!plex.geekd4dlabs.compat-test"
     assert len(parser.get("nemesis", "short-desc")) <= 64, "NEMESIS rejects short-desc over 64 chars"
@@ -41,7 +41,7 @@ def check_nemesis_data():
     assert "Kia/Hyundai Gen5W" in descriptor
     detailed_desc = parser.get("nemesis", "detailed-desc")
     assert "fail-closed Park Guard" in detailed_desc
-    assert "Ioniq 5 support is experimental" in detailed_desc
+    assert "Ioniq 5 and 2020 Ioniq EV support is experimental" in detailed_desc
     assert "0.1.3 runtime" not in detailed_desc
     assert "archive is not vehicle-installed" not in detailed_desc
     assert "EV6" not in parser.get("nemesis", "short-desc"), \

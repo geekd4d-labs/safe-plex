@@ -171,7 +171,7 @@ def verify_package(package, stage, guard_jar, apk):
                     "types": "application,service",
                     "depends": "!plex.geekd4dlabs.compat-test",
                     "os": "CVEV.USA.0000.V015.012.260507",
-                    "models": "cvev_us,neev_us,neev23_us",
+                    "models": "cvev_us,neev_us,neev23_us,aepeev_us",
                     "preinstall": "scripts/pre.sh",
                     "preuninstall": "guard/preuninstall.sh"},
         "app.0": {"kind": "apk", "path": "app/Plex.apk", "package": PACKAGE,

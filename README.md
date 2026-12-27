@@ -5,9 +5,9 @@
 
 Plex Android `6.17.1.5294`, patched for compatible Kia/Hyundai Gen5W head units (Android 4.4.2 / API 19), packaged for NEMESIS with an independent fail-closed Park Guard.
 
-**Current release: `1.2.4`** — one package, `plex.geekd4dlabs.safe`, named **SAFE PLEX**. The HMG-API variant is retired (see [Retired variants](#retired-variants)).
+**Current release: `1.2.5`** — one package, `plex.geekd4dlabs.safe`, named **SAFE PLEX**. The HMG-API variant is retired (see [Retired variants](#retired-variants)).
 
-**Safety status:** the APK and guard behavior come from the `0.1.3` lineage physically exercised on a 2022 US Kia EV6; the owner has also run `1.2.4` on that car and reports that it works. Ioniq 5 and other Gen5W vehicles are experimental until owner testing confirms both the availability and meaning of their factory telemetry. Missing, throwing, malformed, or unreadable calls fail closed, but a different vehicle could return plausible values with different meanings; physical Park/Reverse/Drive validation is therefore required. EV6 checks are tracked in `docs/device-validation.md`.
+**Safety status:** the APK and guard behavior come from the `0.1.3` lineage physically exercised on a 2022 US Kia EV6; the owner has also run `1.2.4` on that car and reports that it works. `1.2.5` changes only the NEMESIS descriptor and the package README. Ioniq 5, 2020 Ioniq EV and other Gen5W vehicles are experimental until owner testing confirms both the availability and meaning of their factory telemetry. Missing, throwing, malformed, or unreadable calls fail closed, but a different vehicle could return plausible values with different meanings; physical Park/Reverse/Drive validation is therefore required. EV6 checks are tracked in `docs/device-validation.md`.
 
 ## How it works
 
@@ -80,7 +80,7 @@ For the smoothest playback, set your Plex transcode quality to **720p**. Higher 
 
 ## Install
 
-Download `safe-plex-1.2.4-usb.zip` from the release, extract it to the root of a FAT32 USB stick so the stick contains:
+Download `safe-plex-1.2.5-usb.zip` from the release, extract it to the root of a FAT32 USB stick so the stick contains:
 
 ```text
 Packages/plex.geekd4dlabs.safe.zip
@@ -93,7 +93,7 @@ Insert the stick and install **SAFE PLEX** through NEMESIS, parked.
 > [!IMPORTANT]
 > **Connect the head unit to Wi-Fi through NEMESIS before using Plex.** Open NEMESIS Manager, tap **WiFi**, and join a network (home Wi-Fi or a phone hotspot). Plex needs this network connection to sign in and stream; without it, Plex will not work. If Plex is open without Wi-Fi, SAFE PLEX shows a short reminder on screen.
 
-Requirements: NEMESIS installed and working with an active Wi-Fi connection; Kia/Hyundai Gen5W Android 4.4.2 / API 19, 32-bit ARM; factory frameworks `/system/framework/automotive.jar` and `/system/framework/com.hkmc.ext.hcan.jar` present. Marketplace metadata marks the physically exercised EV6 260507 firmware as a full match; other CVEV firmware and US Ioniq 5 NEEV/NEEV23 model families are partial/experimental matches. Other model families are incompatible unless the user explicitly accepts NEMESIS's risk override. Missing or unreadable factory calls leave the guard blocked. Plausible readings with different vehicle-specific meanings cannot be detected automatically, so every new model/firmware needs physical gear-state validation.
+Requirements: NEMESIS installed and working with an active Wi-Fi connection; Kia/Hyundai Gen5W Android 4.4.2 / API 19, 32-bit ARM; factory frameworks `/system/framework/automotive.jar` and `/system/framework/com.hkmc.ext.hcan.jar` present. Marketplace metadata marks the physically exercised EV6 260507 firmware as a full match; other CVEV firmware and US Ioniq 5 NEEV/NEEV23 and 2020 Ioniq EV AEPEEV (from 1.2.5, untested) model families are partial/experimental matches. Other model families are incompatible unless the user explicitly accepts NEMESIS's risk override. Missing or unreadable factory calls leave the guard blocked. Plausible readings with different vehicle-specific meanings cannot be detected automatically, so every new model/firmware needs physical gear-state validation.
 
 ### Upgrading from the test package
 
@@ -123,7 +123,7 @@ python3 tools/build_safe_plex.py
 Outputs:
 
 ```text
-dist/safe-plex-1.2.4-usb.zip        USB-root archive
+dist/safe-plex-1.2.5-usb.zip        USB-root archive
 dist/plex.geekd4dlabs.safe.zip      inner NEMESIS package
 dist/SHA256SUMS-safe-plex.txt
 dist/VERIFICATION-safe-plex.json
