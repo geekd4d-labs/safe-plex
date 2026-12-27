@@ -24,6 +24,8 @@ AUTOMOTIVE_JAR=/system/framework/automotive.jar
 HCAN_JAR=/system/framework/com.hkmc.ext.hcan.jar
 PACKAGES=/data/system/packages.list
 NET_CHAIN=safeplex_net
+ROUTES=/proc/net/route
+PROCS=/proc
 
 HERE="${0%/*}"
 case "$HERE" in
@@ -143,6 +145,55 @@ wifi_only_remove() {
 }
 # END wifi-only
 
+# BEGIN wifi-notice
+# Tells the user when Plex is on screen without Wi-Fi. The message runs in a
+# process of its own; whatever happens to it, the guard is not affected.
+
+# Wi-Fi counts as connected once wlan0 has a route, so has an address. If that
+# cannot be read, say nothing rather than something wrong.
+wifi_connected() {
+    [ -r "$ROUTES" ] || return 0
+    while read -r IFACE REST; do
+        [ "$IFACE" = wlan0 ] && return 0
+    done < "$ROUTES"
+    return 1
+}
+
+# Sets PLEX_PID to Plex's main process if it is in the foreground.
+plex_on_screen() {
+    PLEX_PID=
+    for P in "$PROCS"/[0-9]*; do
+        CMD=
+        { read -r CMD < "$P/cmdline"; } 2>/dev/null
+        [ "$CMD" = "$PKG" ] || continue
+        ADJ=
+        { read -r ADJ < "$P/oom_score_adj"; } 2>/dev/null
+        [ "$ADJ" = 0 ] && PLEX_PID=${P##*/} && return 0
+    done
+    return 1
+}
+
+# Called every 5 seconds. Plex must be on screen at two checks in a row: one
+# that the guard is about to stop does not live that long. Then every 30 s.
+wifi_notice() {
+    SEEN_PID=$PLEX_PID
+    if wifi_connected || ! plex_on_screen; then
+        PLEX_PID=
+        NOTICE_WAIT=0
+        return 0
+    fi
+    [ "$PLEX_PID" = "$SEEN_PID" ] || { NOTICE_WAIT=0; return 0; }
+    if [ "$NOTICE_WAIT" -gt 0 ]; then
+        NOTICE_WAIT=$((NOTICE_WAIT - 1))
+        return 0
+    fi
+    NOTICE_WAIT=5
+    echo "SAFE PLEX: Plex is open without Wi-Fi; showing the message"
+    "$APP_PROCESS" -Djava.class.path="$GUARD_JAR" /system/bin \
+        dev.geekd4dlabs.safeplex.WifiNotice "$PLEX_PID" &
+}
+# END wifi-notice
+
 case "${1:-daemon}" in
     cleanup)
         am force-stop "$PKG" >/dev/null 2>&1
@@ -179,8 +230,10 @@ write_state 1 || echo "SAFE PLEX cannot write $DIR/state; continuing"
 
 TICK=0
 NET_FAILED=
+PLEX_PID=
+NOTICE_WAIT=0
 while kill -0 "$GUARD_PID" 2>/dev/null; do
-    [ "$TICK" -eq 0 ] && wifi_only
+    [ "$TICK" -eq 0 ] && { wifi_only; wifi_notice; }
     TICK=$(( (TICK + 1) % 5 ))
     sleep 1
 done
