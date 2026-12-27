@@ -103,8 +103,8 @@ NOTES AND LIMITS
   Other EV6 firmware is also yellow/experimental through the CVEV model match.
   Other model families are not advertised as compatible.
 - The APK and Java guard come from the 0.1.3 lineage physically exercised on a
-  2022 US Kia EV6, and the owner has validated 1.2.3 on it. The Wi-Fi reminder is
-  new in 1.2.4, and this archive has not itself been installed on a vehicle.
+  2022 US Kia EV6. The owner has also run 1.2.3 and 1.2.4 on it and reports that
+  they work.
   Ioniq 5 and other models or firmware are experimental until owners report
   physical validation results.
 - A missing, throwing, malformed, or unreadable vehicle call keeps Plex
