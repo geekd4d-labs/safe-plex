@@ -1,4 +1,4 @@
-SAFE PLEX 1.2.3
+SAFE PLEX 1.2.4
 =================
 
 PARKED USE ONLY. SAFE PLEX is meant for a fully stopped vehicle in Park.
@@ -36,7 +36,7 @@ REQUIREMENTS
 INSTALL (USB)
 
 1. Format a USB stick as FAT32.
-2. Extract safe-plex-1.2.3-usb.zip to the root of the stick, so it contains:
+2. Extract safe-plex-1.2.4-usb.zip to the root of the stick, so it contains:
      Packages/plex.geekd4dlabs.safe.zip
      NEMESIS.data
      README.txt
@@ -84,6 +84,8 @@ WHAT TO EXPECT
 - Video fills the screen without stretching or cropping.
 - Stopping or pausing playback does not switch the head unit back to FM radio.
 - Leaving Park, or moving, force-stops Plex within about a second.
+- Plex uses Wi-Fi only, never the car's own cellular link. If Plex is open
+  without Wi-Fi, a short reminder to connect appears.
 - Returning to Park allows Plex again after the parked state holds 1.5 s.
 - /data/local/safe-plex/state shows version=1, ready=1 and a live pid.
 
@@ -101,9 +103,10 @@ NOTES AND LIMITS
   Other EV6 firmware is also yellow/experimental through the CVEV model match.
   Other model families are not advertised as compatible.
 - The APK and Java guard come from the 0.1.3 lineage physically exercised on a
-  2022 US Kia EV6. The script that starts and stops the guard is new in 1.2.2,
-  and this archive has not itself been installed on a vehicle. Ioniq 5 and other models or firmware are experimental until
-  owners report physical validation results.
+  2022 US Kia EV6. The owner has also run 1.2.3 and 1.2.4 on it and reports that
+  they work.
+  Ioniq 5 and other models or firmware are experimental until owners report
+  physical validation results.
 - A missing, throwing, malformed, or unreadable vehicle call keeps Plex
   blocked rather than allowing playback. A different vehicle could return
   plausible values with different meanings, so testers must physically verify

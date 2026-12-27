@@ -2,9 +2,9 @@
 
 Target: 2022 US Kia EV6 Gen5W, Android 4.4.2, 1920×720 display.
 Physically exercised package lineage: `plex.geekd4dlabs.compat-test` `0.1.3`.
-Published package: `plex.geekd4dlabs.safe` (SAFE PLEX) `1.2.1`; `1.2.2` and `1.2.3` are unreleased.
+Published package: `plex.geekd4dlabs.safe` (SAFE PLEX) `1.2.4`. `1.2.2` and `1.2.3` were never released.
 
-`1.2.1`, `1.2.2` and `1.2.3` have now run on the vehicle; see "2026-12-27" below for
+`1.2.1` to `1.2.4` have now run on the vehicle; see "2026-12-27" below for
 exactly what was checked on each. The other vehicle checks were made on the
 `0.1.3` lineage, whose reviewed Plex APK, Park Guard behavior and safety policy
 carry forward. Do not read those as checks of the later archives.
@@ -12,14 +12,19 @@ carry forward. Do not read those as checks of the later archives.
 Items marked **[owner]** were confirmed by the vehicle owner in the car. Items
 without that tag were verified from host tooling or device logs.
 
-The guard script (`package/src/guard/safeplex-guard.sh`) has changed since the
+The guard script (`package/src/guard/safeplex-guard.sh`) changed after the
 published `1.2.1`, in `1.2.2`: no lock, and uninstall ends the guard process. On the
 vehicle, `1.2.2` has restarted correctly after a reboot; its uninstall is still
 host-tested only (`tests/test_guard_script.py`).
 
-`1.2.3` adds the Wi-Fi-only firewall rule to the guard script. Its new tests in
-`tests/test_guard_script.py` need Linux and have not been run yet; the same cases
-were tried by hand on the head unit's shell with stub tools.
+`1.2.3` adds the Wi-Fi-only firewall rule to the guard script. Its tests in
+`tests/test_guard_script.py` pass on Linux; the same cases were also tried by hand
+on the head unit's shell with stub tools.
+
+`1.2.4` adds the Wi-Fi reminder. See "2026-12-27" for the vehicle. On a stock
+Android 4.4.2 emulator, with a stub app under Plex's package name, the reminder
+appeared without Wi-Fi, and did not appear with Wi-Fi, with Plex in the background,
+or while the guard was blocking Plex.
 
 ## Confirmed on the vehicle
 
@@ -50,7 +55,7 @@ Park Guard enforcement:
 - [x] Supervisor restart begins blocked, stops Plex in 2.2 seconds on this head unit,
       then permits relaunch only after fresh Park telemetry debounces
 
-## 2026-12-27: 1.2.1, 1.2.2 and 1.2.3 on the vehicle
+## 2026-12-27: 1.2.1 to 1.2.4 on the vehicle
 
 NEMESIS 1.18.0, `compat=full`. Times are head-unit log timestamps.
 
@@ -78,7 +83,8 @@ NEMESIS 1.18.0, `compat=full`. Times are head-unit log timestamps.
 `1.2.3`, inner ZIP SHA-256
 `258d297200ccf2fc82a0d35d0cdd9cd9b2cdd4f3eb27183bf7378f044ef4436b`. Repacked from the
 `1.2.2` ZIP above, not built with `tools/build_safe_plex.py`: only `NEMESIS.data` (the
-version) and `guard/safeplex-guard.sh` differ.
+version) and `guard/safeplex-guard.sh` differ. `tools/build_safe_plex.py` has since
+produced the same bytes.
 
 - [x] `nemesis install --update` over `1.2.2` succeeded; after a reboot the service was
       `running` with a live guard pid, started about 3 s into the boot
@@ -87,6 +93,16 @@ version) and `guard/safeplex-guard.sh` differ.
 - [x] Wi-Fi on: sign-in and playback work **[owner]**; about 46 MB on `wlan0`, 0 Plex bytes on `rmnet*`
 - [x] Shift out of Park (Reverse was asked for; the log only shows the gear leaving Park):
       force-stopped 0.66 s later. Plex plays again in Park **[owner]**
+
+- [x] The owner later reported `1.2.3` validated on the car, without listing which
+      checks were made **[owner]**
+
+`1.2.4`, inner ZIP SHA-256
+`72f9d3a61454335f73f403dd24e200914946e3406d81de7e1e2dc6eb3cce9757`:
+
+- [x] The owner installed the test build and reported that it seems to work fine, without
+      listing which checks were made **[owner]**. The published USB ZIP differs from the
+      tested one only in `README.txt`; the inner ZIP is the same
 
 Observed:
 
@@ -107,7 +123,7 @@ Observed:
 - Unexplained: on `1.2.1`, Plex was force-stopped once at 09:39:02. The guard is suspected
   from the timing, but its log was overwritten and the gear position was not recorded.
   Diagnostic commands were loading the head unit at the time. The Java guard is unchanged
-  in `1.2.2` and `1.2.3`.
+  in `1.2.2` to `1.2.4`.
 
 ## Host-verified
 

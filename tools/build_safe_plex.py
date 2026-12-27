@@ -32,7 +32,7 @@ PLEX_CERT_SHA256 = "b7c45789ad339affaecd51ef6be24c63786df75e9c273ac951b1cd1d755c
 PACKAGE = "com.plexapp.android"
 VERSION_NAME = "6.17.1.5294"
 LAUNCHER = "com.plexapp.plex.activities.SplashActivity"
-STANDALONE_CLASSES = ("StandaloneGuard", "FactoryVehicleTelemetry")
+STANDALONE_CLASSES = ("StandaloneGuard", "FactoryVehicleTelemetry", "WifiNotice")
 ZIP_EPOCH = (1980, 1, 1, 0, 0, 0)
 DEFAULT_APK = ROOT / "artifacts" / "Plex-6.17.1.5294-EV6-FULLSCREEN-CA2026-AUDIOSRC.apk"
 

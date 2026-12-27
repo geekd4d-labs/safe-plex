@@ -8,30 +8,23 @@ Use the repository history and current release assets for exact bytes and hashes
 - Repository: private GitHub repository `geekd4d-labs/safe-plex`
 - Local path: `/opt/data/projects/Ev6/safe-plex`
 - Package ID: `plex.geekd4dlabs.safe`
-- Current package release: `1.2.1`
-- GitHub release: `https://github.com/geekd4d-labs/safe-plex/releases/tag/v1.2.1`
+- Current package release: `1.2.4`
+- GitHub release: `https://github.com/geekd4d-labs/safe-plex/releases/tag/v1.2.4`
 - NEMESIS Package Store submission has **not** been performed.
 - Keep the repository private unless Ryan explicitly authorizes a visibility
   change.
 
 ## Current release state
 
-`v1.2.1` is a NEMESIS Package Store candidate. The tag points to commit
-`bf08ad31a6e89c37ffb13e12204cb9e8e3bae60c`, which contains the final concise
-Marketplace description. The 1.2.1 assets were refreshed after publication to
-make that metadata-only correction; files downloaded before the refresh are
-stale.
+`v1.2.4` was published on GitHub on 2026-12-27. Its inner ZIP is byte-identical to
+the test build the owner ran on the EV6.
 
-Published candidate hashes:
+Published hashes:
 
-- Store upload `plex.geekd4dlabs.safe-1.2.1.zip`:
-  `f00264249c0e4518c72ae79b04478ed54737f94024fcdc31a8aa9439feac14db`
-- USB installer `safe-plex-1.2.1-usb.zip`:
-  `204a70d7ba793f44ec791aaf821180426a52c828775edd6aa64b1dea316dd3f3`
-- Checksum manifest:
-  `44f8268d0a9419f8efb3f8c4125213d8e73e1c9ca00642a6ecb9652a4aaf5431`
-- Verification JSON:
-  `a03de585d6a9fea8b0ddc837d5ff625ec01b97231ba7d807ad04b3875a0370b6`
+- Store upload `plex.geekd4dlabs.safe-1.2.4.zip`:
+  `72f9d3a61454335f73f403dd24e200914946e3406d81de7e1e2dc6eb3cce9757`
+- USB installer `safe-plex-1.2.4-usb.zip`:
+  `d913ebab6a353e6457568a51dd8fb26f7ec73407a6428f20ee620c3a8e13dbaa`
 
 The Store upload is the **inner** ZIP with `NEMESIS.data` at its root. The USB
 ZIP is for installing/testing in a vehicle.
@@ -47,7 +40,7 @@ id=plex.geekd4dlabs.safe
 name=SAFE PLEX
 type=application,service
 types=application,service
-package-version=1.2.3
+package-version=1.2.4
 depends=!plex.geekd4dlabs.compat-test
 os=CVEV.USA.0000.V015.012.260507
 models=cvev_us,neev_us,neev23_us
@@ -68,9 +61,9 @@ favicon=res/icon.png
   Ioniq 5, and parked-use warnings. Ryan explicitly requested that it omit
   `0.1.3 runtime` and `archive is not vehicle-installed` wording.
 
-## Changes since the published 1.2.1
+## Changes from 1.2.1 to 1.2.4
 
-Source is at 1.2.3, not released yet.
+1.2.2 and 1.2.3 were never released.
 
 - Store icon and descriptor 1.2 (see above).
 - Guard script: the lock is gone. An empty lock file after a power loss kept the
@@ -82,6 +75,10 @@ Source is at 1.2.3, not released yet.
 - 1.2.3: the guard script limits Plex to Wi-Fi (`wlan0`) with an iptables chain,
   `safeplex_net`, matched on Plex's uid. On 2026-12-27 Plex was seen using the
   car's cellular links. A firewall failure must never stop the guard.
+- 1.2.4: a toast tells the user when Plex is on screen without Wi-Fi. The guard
+  script starts `WifiNotice` in a process of its own, never inside the guard. It
+  counts any `wlan0` route in `/proc/net/route` as connected, so Wi-Fi without
+  internet shows nothing.
 - Updating from 1.2.1 or earlier runs the old uninstall script, which leaves the
   old guard running until a reboot. It only blocks Plex; restart after updating.
 
@@ -99,23 +96,23 @@ Never weaken these rules:
   validation.
 
 The APK and guard behavior descend from the `compat-test` 0.1.3 runtime lineage
-physically exercised on Ryan's 2022 US Kia EV6. The exact 1.2.1 candidate
-archive has not yet been installed on a vehicle. Preserve that distinction in
-README, validation records, and release notes, but not in the concise Store long
-description.
+physically exercised on Ryan's 2022 US Kia EV6. The owner has
+run the exact 1.2.4 inner archive on that car and reports that it works, without a
+list of checks; `docs/device-validation.md` says what was measured on which
+version. Preserve that distinction in README, validation records, and release
+notes, but not in the concise Store long description.
 
 ## Documentation decisions
 
 - The top-level `README.md` says the head unit must connect to Wi-Fi through
   NEMESIS Manager before Plex can sign in or stream.
-- Do **not** add that Wi-Fi wording to `package/README.txt` until a future
-  version-bumped package release.
+- `package/README.txt` covers Wi-Fi since 1.2.4.
 - A repository README-only correction gets committed and pushed without a
   package version bump or rebuilt release.
 
 ## Verification already completed
 
-For the final refreshed 1.2.1 candidate:
+For the earlier 1.2.1 candidate:
 
 - `python3 tools/test_all.py` passed.
 - Two full builds produced byte-identical inner and USB archives.
@@ -130,7 +127,7 @@ For the final refreshed 1.2.1 candidate:
 1. Connect the EV6/head unit over ADB.
 2. Run `nemesis pkg-info` against the exact inner candidate and require parsed
    metadata plus `compat=full`.
-3. Install, use, and uninstall the exact 1.2.1 candidate on the head unit.
+3. Install, use, and uninstall the exact 1.2.4 candidate on the head unit.
 4. Physically verify Park -> Reverse/Drive blocks or stops Plex, then Park allows
    it again only after the normal debounce.
 5. Verify uninstall restores the unit and removes Plex, the guard service, and
@@ -149,8 +146,8 @@ cd /opt/data/projects/Ev6/safe-plex
 python3 tools/test_all.py
 python3 tools/build_safe_plex.py
 
-gh release view v1.2.1
-gh release download v1.2.1 --dir /path/to/verification-directory
+gh release view v1.2.4
+gh release download v1.2.4 --dir /path/to/verification-directory
 ```
 
 For a package-changing release, build twice and compare both

@@ -91,6 +91,9 @@ def check_scripts():
     assert "dev.geekd4dlabs.safeplex.SafePlexGuard" not in guard
     assert "/system/bin/app_process" in guard
     assert "guard/safeplex-guard.jar" in guard
+    # The Wi-Fi message must never run inside the guard process.
+    assert "dev.geekd4dlabs.safeplex.WifiNotice" in guard
+    assert "WifiNotice" not in (SERVICE / "StandaloneGuard.java").read_text()
     # No lock may stop the guard from starting: refusing leaves Plex unguarded.
     # tests/test_guard_script.py runs the script.
     assert "boot_id" in guard
