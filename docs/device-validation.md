@@ -2,7 +2,7 @@
 
 Target: 2022 US Kia EV6 Gen5W, Android 4.4.2, 1920×720 display.
 Physically exercised package lineage: `plex.geekd4dlabs.compat-test` `0.1.3`.
-Published package: `plex.geekd4dlabs.safe` (SAFE PLEX) `1.2.4`. `1.2.2` and `1.2.3` were never released.
+Published package: `plex.geekd4dlabs.safe` (SAFE PLEX) `1.2.5`. `1.2.2` to `1.2.4` were never released.
 
 `1.2.1` to `1.2.4` have now run on the vehicle; see "2026-12-27" below for
 exactly what was checked on each. The other vehicle checks were made on the
@@ -101,8 +101,11 @@ produced the same bytes.
 `72f9d3a61454335f73f403dd24e200914946e3406d81de7e1e2dc6eb3cce9757`:
 
 - [x] The owner installed the test build and reported that it seems to work fine, without
-      listing which checks were made **[owner]**. The published USB ZIP differs from the
-      tested one only in `README.txt`; the inner ZIP is the same
+      listing which checks were made **[owner]**. `1.2.5` differs from it
+      only in `NEMESIS.data` (version, description, models) and the USB `README.txt`
+
+`1.2.5` adds the US 2020 Ioniq EV (`aepeev_us`) as experimental. It has not been
+installed on any vehicle, and no SAFE PLEX version has been tried on an Ioniq EV.
 
 Observed:
 

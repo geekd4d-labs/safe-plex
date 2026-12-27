@@ -5,9 +5,9 @@
 
 Plex Android `6.17.1.5294`, patched for compatible Kia/Hyundai Gen5W head units (Android 4.4.2 / API 19), packaged for NEMESIS with an independent fail-closed Park Guard.
 
-**Current release: `1.2.4`** — one package, `plex.geekd4dlabs.safe`, named **SAFE PLEX**. The HMG-API variant is retired (see [Retired variants](#retired-variants)).
+**Current release: `1.2.5`** — one package, `plex.geekd4dlabs.safe`, named **SAFE PLEX**. The HMG-API variant is retired (see [Retired variants](#retired-variants)).
 
-**Safety status:** the APK and guard behavior come from the `0.1.3` lineage physically exercised on a 2022 US Kia EV6; the owner has also run `1.2.4` on that car and reports that it works. Ioniq 5, 2020 Ioniq EV and other Gen5W vehicles are experimental until owner testing confirms both the availability and meaning of their factory telemetry. Missing, throwing, malformed, or unreadable calls fail closed, but a different vehicle could return plausible values with different meanings; physical Park/Reverse/Drive validation is therefore required. EV6 checks are tracked in `docs/device-validation.md`.
+**Safety status:** the APK and guard behavior come from the `0.1.3` lineage physically exercised on a 2022 US Kia EV6; the owner has also run `1.2.4` on that car and reports that it works. `1.2.5` changes only the NEMESIS descriptor and the package README. Ioniq 5, 2020 Ioniq EV and other Gen5W vehicles are experimental until owner testing confirms both the availability and meaning of their factory telemetry. Missing, throwing, malformed, or unreadable calls fail closed, but a different vehicle could return plausible values with different meanings; physical Park/Reverse/Drive validation is therefore required. EV6 checks are tracked in `docs/device-validation.md`.
 
 ## How it works
 
@@ -80,7 +80,7 @@ For the smoothest playback, set your Plex transcode quality to **720p**. Higher 
 
 ## Install
 
-Download `safe-plex-1.2.4-usb.zip` from the release, extract it to the root of a FAT32 USB stick so the stick contains:
+Download `safe-plex-1.2.5-usb.zip` from the release, extract it to the root of a FAT32 USB stick so the stick contains:
 
 ```text
 Packages/plex.geekd4dlabs.safe.zip

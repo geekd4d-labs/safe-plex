@@ -8,23 +8,24 @@ Use the repository history and current release assets for exact bytes and hashes
 - Repository: private GitHub repository `geekd4d-labs/safe-plex`
 - Local path: `/opt/data/projects/Ev6/safe-plex`
 - Package ID: `plex.geekd4dlabs.safe`
-- Current package release: `1.2.4`
-- GitHub release: `https://github.com/geekd4d-labs/safe-plex/releases/tag/v1.2.4`
+- Current package release: `1.2.5`
+- GitHub release: `https://github.com/geekd4d-labs/safe-plex/releases/tag/v1.2.5`
 - NEMESIS Package Store submission has **not** been performed.
 - Keep the repository private unless Ryan explicitly authorizes a visibility
   change.
 
 ## Current release state
 
-`v1.2.4` was published on GitHub on 2026-12-27. Its inner ZIP is byte-identical to
-the test build the owner ran on the EV6.
+`v1.2.5` is the current GitHub release. Its APK, guard and scripts are
+byte-identical to the 1.2.4 test build the owner ran on the EV6; only
+`NEMESIS.data` and the USB README differ.
 
 Published hashes:
 
-- Store upload `plex.geekd4dlabs.safe-1.2.4.zip`:
-  `72f9d3a61454335f73f403dd24e200914946e3406d81de7e1e2dc6eb3cce9757`
-- USB installer `safe-plex-1.2.4-usb.zip`:
-  `d913ebab6a353e6457568a51dd8fb26f7ec73407a6428f20ee620c3a8e13dbaa`
+- Store upload `plex.geekd4dlabs.safe-1.2.5.zip`:
+  `77d408c297c7c60608fe6aaeecec8f11e7ba1de690acdc1c5d02a749af9c662d`
+- USB installer `safe-plex-1.2.5-usb.zip`:
+  `e6e8fceb12daabf8db8bd46e14437ce71f1c78323eb0762741670c272d671296`
 
 The Store upload is the **inner** ZIP with `NEMESIS.data` at its root. The USB
 ZIP is for installing/testing in a vehicle.
@@ -63,14 +64,14 @@ favicon=res/icon.png
 
 ## Changes after 1.2.4
 
-- 1.2.5 (test build, not released): adds US 2020 Ioniq EV `aepeev_us` as
+- 1.2.5: adds US 2020 Ioniq EV `aepeev_us` as
   partial/experimental, at Ryan's request. The id is inferred from the device name
   `wp_daudioplus_aepeev_us` seen in other Gen5W projects, by analogy with
   `wp_daudioplus_cvev_us`; no SAFE PLEX run on that car confirms it yet.
 
 ## Changes from 1.2.1 to 1.2.4
 
-1.2.2 and 1.2.3 were never released.
+1.2.2 to 1.2.4 were never released.
 
 - Store icon and descriptor 1.2 (see above).
 - Guard script: the lock is gone. An empty lock file after a power loss kept the
@@ -134,7 +135,7 @@ For the earlier 1.2.1 candidate:
 1. Connect the EV6/head unit over ADB.
 2. Run `nemesis pkg-info` against the exact inner candidate and require parsed
    metadata plus `compat=full`.
-3. Install, use, and uninstall the exact 1.2.4 candidate on the head unit.
+3. Install, use, and uninstall the exact 1.2.5 candidate on the head unit.
 4. Physically verify Park -> Reverse/Drive blocks or stops Plex, then Park allows
    it again only after the normal debounce.
 5. Verify uninstall restores the unit and removes Plex, the guard service, and
@@ -153,8 +154,8 @@ cd /opt/data/projects/Ev6/safe-plex
 python3 tools/test_all.py
 python3 tools/build_safe_plex.py
 
-gh release view v1.2.4
-gh release download v1.2.4 --dir /path/to/verification-directory
+gh release view v1.2.5
+gh release download v1.2.5 --dir /path/to/verification-directory
 ```
 
 For a package-changing release, build twice and compare both
