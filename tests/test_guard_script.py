@@ -32,6 +32,13 @@ class GuardScriptTest(unittest.TestCase):
         self.stub("app_process", f'echo $$ >> "{self.pids}"\nexec sleep 60')
         self.stub("getprop", "echo 19")
         self.stub("am", "exit 0")
+        # Records each call; "-C" fails, as when the rule is not there yet.
+        self.calls = self.root / "iptables-calls"
+        self.calls.touch()
+        for name in ("iptables", "ip6tables"):
+            self.stub(name, f'echo "{name} $*" >> "{self.calls}"\n[ "$1" != -C ]')
+        self.packages = self.root / "packages.list"
+        self.packages.write_text("com.other 10001 0 /x\ncom.plexapp.android 10214 0 /y default 3003\n")
         text = SCRIPT.read_text()
         for key, value in {
             "export PATH": f"{self.root}/bin:/usr/bin:/bin",
@@ -39,6 +46,7 @@ class GuardScriptTest(unittest.TestCase):
             "APP_PROCESS": f"{self.root}/bin/app_process",
             "AUTOMOTIVE_JAR": f"{self.root}/auto.jar",
             "HCAN_JAR": f"{self.root}/hcan.jar",
+            "PACKAGES": self.packages,
         }.items():
             lines = text.splitlines(True)
             hits = [i for i, line in enumerate(lines) if line.startswith(f"{key}=")]
@@ -136,6 +144,32 @@ class GuardScriptTest(unittest.TestCase):
         time.sleep(0.5)
         self.assertIsNone(shell.poll())
         self.assertTrue(self.alive(guard))
+
+    def test_plex_is_limited_to_wifi(self):
+        self.start()
+        for tool in ("iptables", "ip6tables"):
+            self.until(lambda: f"{tool} -I OUTPUT -j safeplex_net\n" in self.calls.read_text(), tool)
+            rules = [line for line in self.calls.read_text().splitlines()
+                     if line.startswith(f"{tool} -A ")][:3]
+            self.assertEqual(rules, [
+                f"{tool} -A safeplex_net -o lo -j RETURN",
+                f"{tool} -A safeplex_net -o wlan0 -j RETURN",
+                f"{tool} -A safeplex_net -m owner --uid-owner 10214 -j REJECT"])
+        self.cleanup()
+        self.assertIn("iptables -X safeplex_net\n", self.calls.read_text())
+
+    def test_firewall_trouble_never_stops_the_guard(self):
+        for name in ("iptables", "ip6tables"):
+            self.stub(name, "exit 1")
+        for packages in ("com.plexapp.android 10214 0 /y\n", "com.plexapp.android junk\n", None):
+            with self.subTest(packages=packages):
+                self.packages.unlink(missing_ok=True)
+                if packages is not None:
+                    self.packages.write_text(packages)
+                shell, guard = self.start()
+                time.sleep(1.5)
+                self.assertIsNone(shell.poll())
+                self.assertTrue(self.alive(guard))
 
     def test_reused_pid_is_not_killed(self):
         other = subprocess.Popen(["sleep", "60"])

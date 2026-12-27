@@ -2,21 +2,24 @@
 
 Target: 2022 US Kia EV6 Gen5W, Android 4.4.2, 1920×720 display.
 Physically exercised package lineage: `plex.geekd4dlabs.compat-test` `0.1.3`.
-Published package: `plex.geekd4dlabs.safe` (SAFE PLEX) `1.2.1`; `1.2.2` is host-built and unreleased.
+Published package: `plex.geekd4dlabs.safe` (SAFE PLEX) `1.2.1`; `1.2.2` and `1.2.3` are unreleased.
 
-`1.2.1` has not itself been installed on a vehicle. Its reviewed Plex APK,
-Park Guard behavior, guard scripts, and safety policy carry forward from the
-physically exercised `0.1.3` lineage. Package identity, version, descriptor
-metadata, and documentation differ, so the checks below must not be read as a
-claim that the `1.2.1` archive itself was physically validated.
+`1.2.1`, `1.2.2` and `1.2.3` have now run on the vehicle; see "2026-12-27" below for
+exactly what was checked on each. The other vehicle checks were made on the
+`0.1.3` lineage, whose reviewed Plex APK, Park Guard behavior and safety policy
+carry forward. Do not read those as checks of the later archives.
 
 Items marked **[owner]** were confirmed by the vehicle owner in the car. Items
 without that tag were verified from host tooling or device logs.
 
 The guard script (`package/src/guard/safeplex-guard.sh`) has changed since the
-published `1.2.1`, in `1.2.2`: no lock, and uninstall ends the guard process. That change is
-host-tested only (`tests/test_guard_script.py`), so `1.2.2` must repeat
-the restart, reboot and uninstall checks on the vehicle.
+published `1.2.1`, in `1.2.2`: no lock, and uninstall ends the guard process. On the
+vehicle, `1.2.2` has restarted correctly after a reboot; its uninstall is still
+host-tested only (`tests/test_guard_script.py`).
+
+`1.2.3` adds the Wi-Fi-only firewall rule to the guard script. Its new tests in
+`tests/test_guard_script.py` need Linux and have not been run yet; the same cases
+were tried by hand on the head unit's shell with stub tools.
 
 ## Confirmed on the vehicle
 
@@ -47,6 +50,65 @@ Park Guard enforcement:
 - [x] Supervisor restart begins blocked, stops Plex in 2.2 seconds on this head unit,
       then permits relaunch only after fresh Park telemetry debounces
 
+## 2026-12-27: 1.2.1, 1.2.2 and 1.2.3 on the vehicle
+
+NEMESIS 1.18.0, `compat=full`. Times are head-unit log timestamps.
+
+`1.2.1`, installed 2026-11-22:
+
+- [x] Guard started once on every boot since install; NEMESIS logged no guard restart
+      or failure, and both lock files were valid. The empty-lock bug had not occurred here
+- [x] Park → Drive: force-stopped 0.64 s after the gear left Park; an instance that
+      Android restarted by itself was dead 1.41 s after the shift **[owner]**
+- [x] Return to Park: last block logged 1.45 s later, consistent with the debounce
+
+`1.2.2`, inner ZIP SHA-256
+`3e3d851830ed81da9ba924d20f4a8751c0530147e3b0d2fc5a3c710ec4d9bdd0`:
+
+- [x] `nemesis install --update` over `1.2.1` succeeded; the new guard replaced the old
+      process without a reboot
+- [x] After a reboot: service `running`, one start about 3 s into the boot, state file from
+      the current boot with a live guard pid and matching start time
+- [x] Park → Drive stops playback **[owner]**; shift-to-stop time not captured
+- [x] Park → Reverse stops playback **[owner]**: force-stopped 0.68 s after the gear left
+      Park, restarted instance dead after 1.86 s
+- [x] Plex plays again after returning to Park **[owner]**
+- [x] Launch while already in Drive: two attempts, each process dead within 0.75 s **[owner]**
+
+`1.2.3`, inner ZIP SHA-256
+`258d297200ccf2fc82a0d35d0cdd9cd9b2cdd4f3eb27183bf7378f044ef4436b`. Repacked from the
+`1.2.2` ZIP above, not built with `tools/build_safe_plex.py`: only `NEMESIS.data` (the
+version) and `guard/safeplex-guard.sh` differ.
+
+- [x] `nemesis install --update` over `1.2.2` succeeded; after a reboot the service was
+      `running` with a live guard pid, started about 3 s into the boot
+- [x] The guard script created the Wi-Fi-only rule by itself after the reboot, for IPv4 and IPv6
+- [x] Wi-Fi off, cellular the default route: 187 Plex packets rejected, 0 Plex bytes on `rmnet*`
+- [x] Wi-Fi on: sign-in and playback work **[owner]**; about 46 MB on `wlan0`, 0 Plex bytes on `rmnet*`
+- [x] Shift out of Park (Reverse was asked for; the log only shows the gear leaving Park):
+      force-stopped 0.66 s later. Plex plays again in Park **[owner]**
+
+Observed:
+
+- FM starts when the guard stops Plex: the head unit restores its previous source. In the
+  logged case it tried CarPlay, then Bluetooth streaming, then chose FM1, although nothing
+  had been playing **[owner]**.
+- Before `1.2.3`, Plex used the car's own cellular links: about 0.6 MB received and 0.1 MB
+  sent in one boot. Name lookups are made by the system, not Plex's uid, so the `1.2.3`
+  rule does not cover them.
+- After opening with Wi-Fi off, Plex later played through a relay ("indirect") and paused.
+  Restarting Plex with Wi-Fi on gave a direct connection. The cause was not confirmed. The
+  head unit was also losing 10-45% of pings to the hotspot.
+- After each stop during playback Android restarted Plex for the activity below the
+  player. The `/proc` fallback killed it each time its log was captured.
+- `am` needs about 0.62 s to start on this head unit, with or without the NEMESIS 1.17
+  wrapper, against a 1 s limit. One force-stop timed out during the `1.2.1` Drive test,
+  after Plex had already been killed.
+- Unexplained: on `1.2.1`, Plex was force-stopped once at 09:39:02. The guard is suspected
+  from the timing, but its log was overwritten and the gear position was not recorded.
+  Diagnostic commands were loading the head unit at the time. The Java guard is unchanged
+  in `1.2.2` and `1.2.3`.
+
 ## Host-verified
 
 - [x] Independent root supervisor starts fail-closed
@@ -72,11 +134,12 @@ Park Guard enforcement:
 
 None of these are known failures; they are unmeasured.
 
-- [ ] Launch while already in Reverse/Drive cannot survive
+- [ ] Launch while already in Reverse cannot survive (confirmed for Drive on `1.2.2`)
 - [ ] Background playback is terminated after shifting out of Park
 - [ ] File/deep-link launch is terminated while out of Park
-- [ ] Head-unit reboot recovers fail-closed (guard restarts via NEMESIS, Plex blocked until Park)
-- [ ] Park → Reverse/Drive event-to-stop latency measured from device timestamps
+- [ ] Head-unit reboot recovers fail-closed: the guard restart is confirmed on `1.2.2`;
+      Plex staying blocked until Park after a reboot is not
+- [ ] Park → Drive event-to-stop latency on `1.2.2` (measured for Reverse, and for Drive on `1.2.1`)
 - [ ] No unrelated package/process is killed during the physical shift tests
 - [ ] Uninstall via NEMESIS stops the guard, force-stops Plex, and removes `/data/local/safe-plex`
 

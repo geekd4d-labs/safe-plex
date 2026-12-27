@@ -47,7 +47,7 @@ id=plex.geekd4dlabs.safe
 name=SAFE PLEX
 type=application,service
 types=application,service
-package-version=1.2.2
+package-version=1.2.3
 depends=!plex.geekd4dlabs.compat-test
 os=CVEV.USA.0000.V015.012.260507
 models=cvev_us,neev_us,neev23_us
@@ -70,7 +70,7 @@ favicon=res/icon.png
 
 ## Changes since the published 1.2.1
 
-Source is at 1.2.2, not released yet.
+Source is at 1.2.3, not released yet.
 
 - Store icon and descriptor 1.2 (see above).
 - Guard script: the lock is gone. An empty lock file after a power loss kept the
@@ -79,6 +79,9 @@ Source is at 1.2.2, not released yet.
 - Uninstall now ends the guard process. NEMESIS kills the service's shell after
   200 ms, so the shell cannot do it; `cleanup` does. A plain service stop leaves
   the guard running on purpose.
+- 1.2.3: the guard script limits Plex to Wi-Fi (`wlan0`) with an iptables chain,
+  `safeplex_net`, matched on Plex's uid. On 2026-12-27 Plex was seen using the
+  car's cellular links. A firewall failure must never stop the guard.
 - Updating from 1.2.1 or earlier runs the old uninstall script, which leaves the
   old guard running until a reboot. It only blocks Plex; restart after updating.
 

@@ -22,6 +22,8 @@ DIR=/data/local/safe-plex
 APP_PROCESS=/system/bin/app_process
 AUTOMOTIVE_JAR=/system/framework/automotive.jar
 HCAN_JAR=/system/framework/com.hkmc.ext.hcan.jar
+PACKAGES=/data/system/packages.list
+NET_CHAIN=safeplex_net
 
 HERE="${0%/*}"
 case "$HERE" in
@@ -90,10 +92,62 @@ write_state() {
     mv "$DIR/state.new" "$DIR/state"
 }
 
+# BEGIN wifi-only
+# Plex may use Wi-Fi (wlan0) and loopback only, never the car's own cellular
+# links (rmnet*). The rules match Plex's uid, so no other app is affected.
+# They vanish at a reboot, and a reinstall changes the uid, so the main loop
+# keeps checking. A failure here is logged and retried; it never stops the guard.
+plex_uid() {
+    PLEX_UID=
+    [ -r "$PACKAGES" ] || return 1
+    while read -r NAME ID REST; do
+        [ "$NAME" = "$PKG" ] && PLEX_UID=$ID
+    done < "$PACKAGES"
+    case "$PLEX_UID" in
+        ''|*[!0-9]*) PLEX_UID=; return 1 ;;
+    esac
+}
+
+wifi_only_ok() {
+    "$1" -C OUTPUT -j "$NET_CHAIN" 2>/dev/null \
+        && "$1" -C "$NET_CHAIN" -m owner --uid-owner "$PLEX_UID" -j REJECT 2>/dev/null
+}
+
+wifi_only() {
+    plex_uid || return 0
+    for IPT in iptables ip6tables; do
+        wifi_only_ok "$IPT" && continue
+        "$IPT" -N "$NET_CHAIN" 2>/dev/null
+        "$IPT" -F "$NET_CHAIN"
+        "$IPT" -A "$NET_CHAIN" -o lo -j RETURN
+        "$IPT" -A "$NET_CHAIN" -o wlan0 -j RETURN
+        "$IPT" -A "$NET_CHAIN" -m owner --uid-owner "$PLEX_UID" -j REJECT
+        "$IPT" -C OUTPUT -j "$NET_CHAIN" 2>/dev/null \
+            || "$IPT" -I OUTPUT -j "$NET_CHAIN"
+        if wifi_only_ok "$IPT"; then
+            echo "SAFE PLEX $IPT: Plex uid $PLEX_UID limited to Wi-Fi"
+            NET_FAILED=
+        elif [ -z "$NET_FAILED" ]; then
+            echo "SAFE PLEX $IPT: cannot limit Plex to Wi-Fi; retrying"
+            NET_FAILED=1
+        fi
+    done
+}
+
+wifi_only_remove() {
+    for IPT in iptables ip6tables; do
+        "$IPT" -D OUTPUT -j "$NET_CHAIN" 2>/dev/null
+        "$IPT" -F "$NET_CHAIN" 2>/dev/null
+        "$IPT" -X "$NET_CHAIN" 2>/dev/null
+    done
+}
+# END wifi-only
+
 case "${1:-daemon}" in
     cleanup)
         am force-stop "$PKG" >/dev/null 2>&1
         find_guard && kill -9 "$OLD_PID"
+        wifi_only_remove
         rm -f "$DIR/state" "$DIR/state.new"
         # The lock of 1.2.1 and earlier.
         rm -f "$DIR/lock/pid" "$DIR/lock/boot"
@@ -123,7 +177,11 @@ write_state 1 || echo "SAFE PLEX cannot write $DIR/state; continuing"
 # Its replacement starts blocked and stops any Plex launched while it loads.
 [ -n "$OLD_PID" ] && kill -9 "$OLD_PID"
 
+TICK=0
+NET_FAILED=
 while kill -0 "$GUARD_PID" 2>/dev/null; do
+    [ "$TICK" -eq 0 ] && wifi_only
+    TICK=$(( (TICK + 1) % 5 ))
     sleep 1
 done
 wait "$GUARD_PID"

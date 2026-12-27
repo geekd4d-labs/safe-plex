@@ -123,7 +123,7 @@ python3 tools/build_safe_plex.py
 Outputs:
 
 ```text
-dist/safe-plex-1.2.2-usb.zip        USB-root archive
+dist/safe-plex-1.2.3-usb.zip        USB-root archive
 dist/plex.geekd4dlabs.safe.zip      inner NEMESIS package
 dist/SHA256SUMS-safe-plex.txt
 dist/VERIFICATION-safe-plex.json
