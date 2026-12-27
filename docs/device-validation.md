@@ -2,7 +2,7 @@
 
 Target: 2022 US Kia EV6 Gen5W, Android 4.4.2, 1920×720 display.
 Physically exercised package lineage: `plex.geekd4dlabs.compat-test` `0.1.3`.
-Current host-built package: `plex.geekd4dlabs.safe` (SAFE PLEX) `1.2.1`.
+Published package: `plex.geekd4dlabs.safe` (SAFE PLEX) `1.2.1`; `1.2.2` is host-built and unreleased.
 
 `1.2.1` has not itself been installed on a vehicle. Its reviewed Plex APK,
 Park Guard behavior, guard scripts, and safety policy carry forward from the
@@ -14,8 +14,8 @@ Items marked **[owner]** were confirmed by the vehicle owner in the car. Items
 without that tag were verified from host tooling or device logs.
 
 The guard script (`package/src/guard/safeplex-guard.sh`) has changed since the
-published `1.2.1`: no lock, and uninstall ends the guard process. That change is
-host-tested only (`tests/test_guard_script.py`), so the next package must repeat
+published `1.2.1`, in `1.2.2`: no lock, and uninstall ends the guard process. That change is
+host-tested only (`tests/test_guard_script.py`), so `1.2.2` must repeat
 the restart, reboot and uninstall checks on the vehicle.
 
 ## Confirmed on the vehicle

@@ -47,7 +47,7 @@ id=plex.geekd4dlabs.safe
 name=SAFE PLEX
 type=application,service
 types=application,service
-package-version=1.2.1
+package-version=1.2.2
 depends=!plex.geekd4dlabs.compat-test
 os=CVEV.USA.0000.V015.012.260507
 models=cvev_us,neev_us,neev23_us
@@ -70,7 +70,7 @@ favicon=res/icon.png
 
 ## Changes since the published 1.2.1
 
-Not released yet; the next package needs a version bump.
+Source is at 1.2.2, not released yet.
 
 - Store icon and descriptor 1.2 (see above).
 - Guard script: the lock is gone. An empty lock file after a power loss kept the
