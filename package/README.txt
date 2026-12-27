@@ -1,4 +1,4 @@
-SAFE PLEX 1.2.4
+SAFE PLEX 1.2.5
 =================
 
 PARKED USE ONLY. SAFE PLEX is meant for a fully stopped vehicle in Park.
@@ -36,7 +36,7 @@ REQUIREMENTS
 INSTALL (USB)
 
 1. Format a USB stick as FAT32.
-2. Extract safe-plex-1.2.4-usb.zip to the root of the stick, so it contains:
+2. Extract safe-plex-1.2.5-usb.zip to the root of the stick, so it contains:
      Packages/plex.geekd4dlabs.safe.zip
      NEMESIS.data
      README.txt
@@ -99,13 +99,14 @@ and removes /data/local/safe-plex.
 NOTES AND LIMITS
 
 - Marketplace compatibility is green for the physically exercised EV6 260507
-  firmware and yellow/experimental for US Ioniq 5 NEEV/NEEV23 model families.
+  firmware and yellow/experimental for US Ioniq 5 (NEEV/NEEV23) and US 2020
+  Ioniq EV (AEPEEV) model families. SAFE PLEX has not been tried on an AEPEEV.
   Other EV6 firmware is also yellow/experimental through the CVEV model match.
   Other model families are not advertised as compatible.
 - The APK and Java guard come from the 0.1.3 lineage physically exercised on a
   2022 US Kia EV6. The owner has also run 1.2.3 and 1.2.4 on it and reports that
   they work.
-  Ioniq 5 and other models or firmware are experimental until owners report
+  Ioniq 5, Ioniq EV and other models or firmware are experimental until owners report
   physical validation results.
 - A missing, throwing, malformed, or unreadable vehicle call keeps Plex
   blocked rather than allowing playback. A different vehicle could return

@@ -40,10 +40,10 @@ id=plex.geekd4dlabs.safe
 name=SAFE PLEX
 type=application,service
 types=application,service
-package-version=1.2.4
+package-version=1.2.5
 depends=!plex.geekd4dlabs.compat-test
 os=CVEV.USA.0000.V015.012.260507
-models=cvev_us,neev_us,neev23_us
+models=cvev_us,neev_us,neev23_us,aepeev_us
 favicon=res/icon.png
 ```
 
@@ -60,6 +60,13 @@ favicon=res/icon.png
 - The concise `detailed-desc` must retain fail-closed Park Guard, experimental
   Ioniq 5, and parked-use warnings. Ryan explicitly requested that it omit
   `0.1.3 runtime` and `archive is not vehicle-installed` wording.
+
+## Changes after 1.2.4
+
+- 1.2.5 (test build, not released): adds US 2020 Ioniq EV `aepeev_us` as
+  partial/experimental, at Ryan's request. The id is inferred from the device name
+  `wp_daudioplus_aepeev_us` seen in other Gen5W projects, by analogy with
+  `wp_daudioplus_cvev_us`; no SAFE PLEX run on that car confirms it yet.
 
 ## Changes from 1.2.1 to 1.2.4
 
