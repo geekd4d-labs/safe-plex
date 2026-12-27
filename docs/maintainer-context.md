@@ -17,7 +17,7 @@ Use the repository history and current release assets for exact bytes and hashes
 ## Current release state
 
 `v1.2.5` is the current GitHub release. Its APK, guard and scripts are
-byte-identical to the 1.2.4 test build the owner ran on the EV6; only
+byte-identical to 1.2.4, which the owner ran on the EV6; only
 `NEMESIS.data` and the USB README differ.
 
 Published hashes:
@@ -71,7 +71,7 @@ favicon=res/icon.png
 
 ## Changes from 1.2.1 to 1.2.4
 
-1.2.2 to 1.2.4 were never released.
+1.2.4 was released on 2026-12-27; 1.2.2 and 1.2.3 never were.
 
 - Store icon and descriptor 1.2 (see above).
 - Guard script: the lock is gone. An empty lock file after a power loss kept the
